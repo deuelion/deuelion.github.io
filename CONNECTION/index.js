@@ -1,6 +1,46 @@
-export const PROJECTLOADER = () => {
-    const CONNECTIONAPIS = "https://script.google.com/macros/s/AKfycbyY9vJAPO1fkxtxWXkVIqdb7qbwDKjMeit8JgE0Dj54KAg6coSCNVVGn9GbyqOLMBv6MA/exec";
-    const BASEAPIS = "https://docs.google.com/spreadsheets/d/16xyQdW2hKnXD6Vlggfsuclt4ZVgfZ3xYPnUSI76r4VE/edit?usp=sharing";
+export async function PROJECTLOADER() {
+    const CONNECTIONAPIS ="https://script.google.com/macros/s/AKfycbwVVCXggozy1TROqhSoKGG0jJ5UKVgGI-IhockoG-veI9wOhqavoYe8sTV4YyC0r2KwKQ/exec";
+    const BASEAPIS ="https://docs.google.com/spreadsheets/d/16xyQdW2hKnXD6Vlggfsuclt4ZVgfZ3xYPnUSI76r4VE/edit?usp=sharing";
     const BASENAMES = localStorage.getItem("ENV");
-    const STOREID = localStorage.getItem("ADMIN");
+    const TARGET_IDS = localStorage.getItem("ADMIN");
+    const DATA = {
+        spreadsheetUrl: BASEAPIS,
+        sheetName: BASENAMES
+    };
+    try {
+        const response = await fetch(CONNECTIONAPIS, {
+            method: "POST",
+            body: JSON.stringify(DATA)
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+        const result = await response.json();
+
+        if (!Array.isArray(result) || result.length === 0) {
+            throw new Error("No spreadsheet data received");
+        }
+        const HEADERS = Object.keys(result[0]);
+        const ALLDATA = [...result].sort((a, b) =>
+            String(a.ID ?? a.id ?? "").localeCompare(
+                String(b.ID ?? b.id ?? ""),
+                undefined,
+                { numeric: true }
+            )
+        );
+        const MATCHING_DATA = ALLDATA.find(item =>
+            String(item.ID ?? item.id) === String(TARGET_IDS)
+        );
+        if (!MATCHING_DATA) {
+            console.warn("Matching ID not found:", TARGET_IDS);
+            return null;
+        }
+        HEADERS.forEach(header => {
+            localStorage.setItem(header,MATCHING_DATA[header] == null? "": String(MATCHING_DATA[header]));
+        });
+        return MATCHING_DATA;
+    } catch (error) {
+        console.error("Loading Error:", error);
+        return null;
+    }
 };
