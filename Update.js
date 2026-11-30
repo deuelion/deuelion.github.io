@@ -84,7 +84,7 @@ export const UPDATER = async () => {
         }
         const RESULT = await RESPONSE.json();
         MAPS.forEach(file => {
-            sessionStorage.removeItem(file);
+           sessionStorage.removeItem(file);
         });
         const NOW = new Date().toISOString();
         localStorage.setItem("UPDATED", NOW);
