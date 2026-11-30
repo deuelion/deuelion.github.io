@@ -43,7 +43,11 @@ async function LOAD_DATA() {
         }
         HEADERS.forEach(header => {
             localStorage.setItem(header,MATCHING_DATA[header] == null? "": String(MATCHING_DATA[header]));
-            localStorage.setItem("Native","True");
+            if (localStorage.getItem("Native")) {
+                localStorage.setItem("Native","True");
+            } else {
+                window.reload();
+            }; 
         });
         return MATCHING_DATA;
     } catch (error) {
