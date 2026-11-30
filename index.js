@@ -46,7 +46,7 @@ async function LOAD_DATA() {
             if (localStorage.getItem("Native")) {
                 localStorage.setItem("Native","True");
             } else {
-                window.reload();
+                location.reload();
             }; 
         });
         return MATCHING_DATA;
