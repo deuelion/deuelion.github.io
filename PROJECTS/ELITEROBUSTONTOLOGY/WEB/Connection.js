@@ -13,6 +13,8 @@ export const PROJECT=()=>{
 
         <footer>
             <h1>Here</h1>
+
+            <img src="${BLACKHOMEICON}">
         </footer>
     `);
 

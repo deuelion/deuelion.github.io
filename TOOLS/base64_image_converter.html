@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 Image Converter</title>
+<style>
+  :root { color-scheme: dark; --bg:#080d18; --panel:#111a2b; --line:#26354d; --text:#edf3ff; --muted:#9aabc4; --accent:#6c7cff; --cyan:#00d4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(circle at top right,#172747 0,transparent 38%),var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:24px; }
+  .wrap { max-width:1000px; margin:auto; }
+  header { margin:10px 0 24px; }
+  .eyebrow { color:var(--cyan); font-size:12px; letter-spacing:2px; font-weight:700; text-transform:uppercase; }
+  h1 { margin:8px 0; font-size:clamp(28px,5vw,42px); line-height:1.1; }
+  header p { color:var(--muted); max-width:650px; margin:10px 0 0; }
+  .panel { background:rgba(17,26,43,.94); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 18px 50px #0003; margin-bottom:18px; }
+  .drop { display:block; border:2px dashed #405477; border-radius:14px; padding:28px 18px; text-align:center; cursor:pointer; background:#0b1322; transition:.2s; }
+  .drop:hover,.drop.drag { border-color:var(--cyan); background:#0c1d30; }
+  .drop strong { display:block; font-size:18px; margin-bottom:5px; }
+  .drop span { color:var(--muted); }
+  input[type=file] { display:none; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:18px; }
+  label.field { display:flex; flex-direction:column; gap:7px; color:var(--muted); font-size:13px; }
+  select,input[type=number] { width:100%; border:1px solid var(--line); border-radius:10px; background:#0a1220; color:var(--text); padding:11px; font:inherit; }
+  .check { display:flex; align-items:center; gap:9px; color:var(--muted); margin-top:14px; }
+  .check input { accent-color:var(--accent); }
+  button { border:0; border-radius:10px; padding:12px 16px; font:inherit; font-weight:700; cursor:pointer; color:white; background:linear-gradient(135deg,var(--accent),#4c5be2); }
+  button.secondary { background:#1c2a40; border:1px solid #344762; color:var(--text); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .status { margin-top:14px; color:var(--muted); min-height:24px; }
+  .status.error { color:#ff9b9b; }
+  .status.good { color:#7de6bd; }
+  .results { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:18px; }
+  .previewbox { background:#080e18; border:1px solid var(--line); border-radius:12px; min-height:220px; display:grid; place-items:center; overflow:hidden; padding:12px; }
+  .previewbox img { max-width:100%; max-height:360px; object-fit:contain; }
+  .empty { color:var(--muted); text-align:center; padding:24px; }
+  .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+  .stat { background:#0a1220; border:1px solid var(--line); padding:12px; border-radius:10px; }
+  .stat small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+  .stat strong { display:block; font-size:17px; margin-top:3px; overflow-wrap:anywhere; }
+  textarea { width:100%; min-height:230px; resize:vertical; background:#080e18; color:#c9e6ff; border:1px solid var(--line); border-radius:12px; padding:14px; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .foot { color:var(--muted); font-size:12px; margin-top:12px; }
+  @media(max-width:760px) { body{padding:14px} .panel{padding:16px} .results{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Local browser tool</div>
+    <h1>Image → Base64</h1>
+    <p>Convert an image into a Base64 Data URL and automatically optimize it to stay within 50,000 characters. Your image stays on your device.</p>
+  </header>
+
+  <section class="panel">
+    <label class="drop" id="dropZone" for="fileInput">
+      <strong>Choose an image or drop it here</strong>
+      <span>PNG, JPG, WebP, GIF (first frame), BMP and other browser-supported images</span>
+    </label>
+    <input id="fileInput" type="file" accept="image/*">
+    <div class="controls">
+      <label class="field">Output format
+        <select id="format">
+          <option value="image/webp">WebP (smaller, recommended)</option>
+          <option value="image/jpeg">JPEG (widely supported)</option>
+          <option value="image/png">PNG (lossless, may not fit)</option>
+        </select>
+      </label>
+      <label class="field">Maximum Base64 characters
+        <input id="limit" type="number" min="1000" max="50000" value="50000">
+      </label>
+      <label class="field">Minimum output width (pixels)
+        <select id="minWidth">
+          <option value="64">64 px</option>
+          <option value="128">128 px</option>
+          <option value="256" selected>256 px</option>
+          <option value="512">512 px</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="whiteBg"> Use white background (useful when converting transparent images to JPEG)</label>
+    <div class="actions">
+      <button id="convertBtn" disabled>Convert & optimize</button>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+    <div class="status" id="status" role="status">Choose an image to begin.</div>
+  </section>
+
+  <section class="panel">
+    <div class="results">
+      <div>
+        <h2 style="font-size:18px;margin:0 0 12px">Image preview</h2>
+        <div class="previewbox" id="preview"><div class="empty">No image selected</div></div>
+        <div class="stats">
+          <div class="stat"><small>Original size</small><strong id="originalSize">—</strong></div>
+          <div class="stat"><small>Output dimensions</small><strong id="dimensions">—</strong></div>
+          <div class="stat"><small>Base64 length</small><strong id="charCount">—</strong></div>
+          <div class="stat"><small>Output file size</small><strong id="outputSize">—</strong></div>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:18px;margin:0 0 12px">Base64 Data URL</h2>
+        <textarea id="output" spellcheck="false" placeholder="Your optimized Base64 output will appear here…" readonly></textarea>
+        <div class="actions">
+          <button id="copyBtn" disabled>Copy Base64</button>
+          <button class="secondary" id="downloadBtn" disabled>Download .txt</button>
+        </div>
+        <p class="foot">Output includes the Data URL prefix, such as <code>data:image/webp;base64,</code>. Character count includes that prefix.</p>
+      </div>
+    </div>
+  </section>
+  <p class="foot">Note: reducing dimensions and image quality can change appearance. PNG is lossless and may not be able to reach the limit for detailed images.</p>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fileInput = $('fileInput'), dropZone = $('dropZone'), convertBtn = $('convertBtn');
+  const output = $('output'), status = $('status');
+  const LIMIT_CAP = 50000;
+  let sourceFile = null, sourceImage = null, sourceUrl = null, resultUrl = null;
+
+  function setStatus(message, kind='') {
+    status.textContent = message;
+    status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes)) return '—';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1024/1024).toFixed(2) + ' MB';
+  }
+  function clearResult() {
+    output.value = '';
+    $('charCount').textContent = '—';
+    $('dimensions').textContent = '—';
+    $('outputSize').textContent = '—';
+    $('copyBtn').disabled = true;
+    $('downloadBtn').disabled = true;
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    resultUrl = null;
+  }
+  function loadFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setStatus('Please choose a valid image file.', 'error');
+      return;
+    }
+    sourceFile = file;
+    clearResult();
+    $('originalSize').textContent = formatBytes(file.size);
+    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    sourceUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      sourceImage = img;
+      $('preview').innerHTML = '';
+      const previewImg = document.createElement('img');
+      previewImg.src = sourceUrl;
+      previewImg.alt = 'Selected image preview';
+      $('preview').appendChild(previewImg);
+      $('dimensions').textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px';
+      convertBtn.disabled = false;
+      setStatus('Image ready. Click “Convert & optimize”.', 'good');
+    };
+    img.onerror = () => {
+      sourceImage = null;
+      convertBtn.disabled = true;
+      setStatus('This image could not be opened by your browser.', 'error');
+    };
+    img.src = sourceUrl;
+  }
+
+  function canvasBlob(canvas, type, quality) {
+    return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+  }
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Could not read the converted image.'));
+      reader.readAsDataURL(blob);
+    });
+  }
+  async function makeBlob(width, height, type, quality) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width));
+    canvas.height = Math.max(1, Math.round(height));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Your browser does not support image conversion.');
+    if (type === 'image/jpeg' || $('whiteBg').checked) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
+    const blob = await canvasBlob(canvas, type, quality);
+    if (!blob) throw new Error('Could not encode this image in the selected format.');
+    // Some browsers silently fall back to PNG for unsupported formats.
+    if (type !== 'image/png' && blob.type !== type) throw new Error('Selected format is not supported by this browser. Try WebP or JPEG.');
+    return blob;
+  }
+  async function convert() {
+    if (!sourceImage) return;
+    convertBtn.disabled = true;
+    clearResult();
+    try {
+      const requestedLimit = Number($('limit').value);
+      const limit = Math.max(1000, Math.min(LIMIT_CAP, Number.isFinite(requestedLimit) ? requestedLimit : LIMIT_CAP));
+      $('limit').value = limit;
+      const type = $('format').value;
+      const originalW = sourceImage.naturalWidth, originalH = sourceImage.naturalHeight;
+      const minWidth = Math.min(originalW, Number($('minWidth').value));
+      let width = originalW, height = originalH;
+      let best = null, bestData = '';
+      const qualitySteps = type === 'image/png' ? [1] : [0.86,0.76,0.66,0.56,0.46,0.36,0.28,0.2,0.14];
+      let attempts = 0;
+
+      // Try progressively smaller dimensions. At each size, search quality from high to low.
+      while (width >= minWidth && attempts < 100) {
+        for (const quality of qualitySteps) {
+          attempts++;
+          setStatus('Optimizing image… attempt ' + attempts);
+          const blob = await makeBlob(width, height, type, quality);
+          const dataUrl = await blobToDataUrl(blob);
+          if (dataUrl.length <= limit && (!best || dataUrl.length > bestData.length)) {
+            best = {blob, width:Math.round(width), height:Math.round(height), type};
+            bestData = dataUrl;
+            // First acceptable result at this size is generally the best quality.
+            break;
+          }
+        }
+        if (best && best.width === Math.round(width)) break;
+        if (width === minWidth) break;
+        const nextWidth = Math.max(minWidth, Math.floor(width * 0.82));
+        if (nextWidth === width) break;
+        width = nextWidth;
+        height = originalH * (width / originalW);
+      }
+
+      if (!best) {
+        // One final attempt at minimum dimensions and lowest quality.
+        width = minWidth;
+        height = originalH * (width / originalW);
+        const blob = await makeBlob(width, height, type, type === 'image/png' ? 1 : 0.08);
+        const dataUrl = await blobToDataUrl(blob);
+        if (dataUrl.length <= limit) {
+          best = {blob, width:Math.round(width), height:Math.round(height), type};
+          bestData = dataUrl;
+        }
+      }
+      if (!best) {
+        setStatus('Could not fit this image under ' + limit.toLocaleString() + ' characters. Try a smaller image or another format.', 'error');
+        return;
+      }
+      output.value = bestData;
+      $('charCount').textContent = bestData.length.toLocaleString() + ' / ' + limit.toLocaleString();
+      $('dimensions').textContent = best.width + ' × ' + best.height + ' px';
+      $('outputSize').textContent = formatBytes(best.blob.size);
+      resultUrl = URL.createObjectURL(best.blob);
+      $('copyBtn').disabled = false;
+      $('downloadBtn').disabled = false;
+      setStatus('Done — Base64 is within the character limit.', 'good');
+    } catch (err) {
+      setStatus(err.message || 'Something went wrong during conversion.', 'error');
+    } finally {
+      convertBtn.disabled = !sourceImage;
+    }
+  }
+
+  fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
+  convertBtn.addEventListener('click', convert);
+  $('clearBtn').addEventListener('click', () => {
+    sourceFile = sourceImage = null;
+    fileInput.value = '';
+    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    sourceUrl = null;
+    clearResult();
+    $('preview').innerHTML = '<div class="empty">No image selected</div>';
+    $('originalSize').textContent = '—';
+    $('dimensions').textContent = '—';
+    convertBtn.disabled = true;
+    setStatus('Choose an image to begin.');
+  });
+  $('copyBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      setStatus('Base64 copied to clipboard.', 'good');
+    } catch {
+      output.focus(); output.select();
+      setStatus('Clipboard access was blocked. The text is selected; copy it manually.', 'error');
+    }
+  });
+  $('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([output.value], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'image-base64.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  ['dragenter','dragover'].forEach(event => dropZone.addEventListener(event, e => {
+    e.preventDefault(); dropZone.classList.add('drag');
+  }));
+  ['dragleave','drop'].forEach(event => dropZone.addEventListener(event, e => {
+    e.preventDefault(); dropZone.classList.remove('drag');
+  }));
+  dropZone.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+})();
+</script>
+</body>
+</html>
