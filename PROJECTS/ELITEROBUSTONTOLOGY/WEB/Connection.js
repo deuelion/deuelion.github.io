@@ -17,17 +17,4 @@ export const PROJECT=()=>{
             <img src="${BLACKHOMEICON}">
         </footer>
     `);
-
-    const DATA=`
-
-        div{
-            background:red;
-            width:100%;
-            height:50%;
-        }
-    
-    `;
-
-    STYLERS(DATA);
-
 };
