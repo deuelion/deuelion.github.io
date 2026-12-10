@@ -1,5 +1,6 @@
-export const STYLERS=(DATA)=>{
-    const STYLED=document.createElement("link");
-    STYLED.rel="stylesheet";STYLED.href=DATA;
-    document.head.append(STYLED);
+export const STYLERS = (DATA) => {
+    const STYLED = document.createElement("style");
+    STYLED.textContent = DATA;
+    document.head.appendChild(STYLED);
+    return STYLED;
 };
