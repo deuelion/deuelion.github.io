@@ -7,4 +7,6 @@ const STYLES=document.createElement("link");STYLES.rel="stylesheet";STYLES.href=
 window.DISPLAY=DISPLAY;
 window.STYLERS=STYLERS;
 window.BLACKHOMEICON=BLACKHOMEICON;
-window.PROJECT=PROJECT();
+if (localStorage.getItem("ADMIN")) {
+    window.PROJECT=PROJECT();
+};
