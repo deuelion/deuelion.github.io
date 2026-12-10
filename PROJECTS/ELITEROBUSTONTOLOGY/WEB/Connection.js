@@ -14,7 +14,7 @@ export const PROJECT=()=>{
         <footer>
             <h1>Here</h1>
 
-            <img src="${BLACKHOMEICON}">
+            <img id="Tet" src="${BLACKHOMEICON}">
         </footer>
     `);
 };
