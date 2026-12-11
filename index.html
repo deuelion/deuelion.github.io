@@ -1,19 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><script>localStorage.setItem("ENV","WEB");localStorage.setItem("ADMIN","WEB");</script>
+    <meta charset="UTF-8"><script defer src="./index.js" type="module"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Robust Ontology</title>
+    <title>Elite Robust Ontology</title><script>localStorage.setItem("ENV","WEB");</script>
 </head>
+<script>localStorage.setItem("ADMIN","WEB");</script>
 <body></body>
-<script type="module">
-    localStorage.setItem("PROJECT",document.querySelector("title").textContent);
-    const ENV=localStorage.getItem("ENV");
-    switch (ENV) {
-        case "WEB":import("./CONNECTION/WebConnection.js");
-            break;
-        default:
-            break;
-    };
-</script>
 </html>
