@@ -1,20 +1,8 @@
+import { WEBMOBILEPAGE } from "./Pages.js";
 export const PROJECT=()=>{
-
-    DISPLAY("",`
-        <header>
-            <h1>Here</h1>
-            <h1>Here</h1>
-            <h1>Here</h1>
-        </header>
-
-        <div>
+    if (screen.width <= 800 ) {
+       window.WEBMOBILEPAGE=WEBMOBILEPAGE();
+    } else { 
         
-        </div>
-
-        <footer>
-            <h1>Here</h1>
-
-            <img id="Tet" src="${BLACKHOMEICON}">
-        </footer>
-    `);
+    };
 };
