@@ -1,8 +1,8 @@
 import {BLACKADDICON,BLACKARROWRIGHTICON,BLACKBACKICON,BLACKBOOKMARKICON,BLAKCCALENDERICON,BLACKCHATHISTOGRAMICON,BLACKCHECKICON,BLACKCHECKBOXICON,BLACKCLOSEICON,BLACKDOWNICON,BLACKDOWNLOADICON,BLACKENVELOPEICON,BLACKEXITICON,BLACKGLOBEICON,BLACKHEARTICON,BLACKHOMEICON,BLACKINFORMATIONICON,BLACKLEFTBACKICON,BLACKMENUICON,BLACKRIGHTBACKICON,BLACKSEARCHICON,DISPLAY,CLICKED,STYLERS} from "../LIBRARY/Connection.js";
 const PROJECTNAME= localStorage.getItem("PROJECT").trim().replace(/\s+/g,"").toUpperCase();
-const {PROJECT}=await import(`../PROJECTS/${PROJECTNAME}/WEB/Connection.js`);
-const STYLED=document.createElement("link");STYLED.rel="stylesheet";STYLED.href=`../LIBRARY/STYLES/Connection.css`;document.head.append(STYLED);
-const STYLES=document.createElement("link");STYLES.rel="stylesheet";STYLES.href=`../PROJECTS/${PROJECTNAME}/WEB/Connection.css`;document.head.append(STYLES);
+const {PROJECT}=await import(`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/WEB/Connection.js`);
+const STYLED=document.createElement("link");STYLED.rel="stylesheet";STYLED.href=`https://deuelion.github.io/LIBRARY/STYLES/Connection.css`;document.head.append(STYLED);
+const STYLES=document.createElement("link");STYLES.rel="stylesheet";STYLES.href=`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/WEB/Connection.css`;document.head.append(STYLES);
 
 window.BLACKADDICON = BLACKADDICON;
 window.BLACKARROWRIGHTICON = BLACKARROWRIGHTICON;

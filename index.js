@@ -1,7 +1,7 @@
 localStorage.setItem("PROJECT",document.querySelector("title").textContent);
 const ENV=localStorage.getItem("ENV");
 if (ENV === "WEB" ) {
-    import("./CONNECTION/WebConnection.js");
+    import("https://deuelion.github.io/CONNECTION/WebConnection.js");
 } else {
-    import("./CONNECTION/PlatFormConnection.js");
+    import("https://deuelion.github.io/CONNECTION/PlatFormConnection.js");
 };
