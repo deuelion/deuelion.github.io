@@ -1,23 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><script>localStorage.setItem("Width",screen.width)</script>
+    <meta charset="UTF-8"><script>localStorage.setItem("Width", screen.width);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Robust Ontology</title><script>localStorage.setItem("ENV","WEB");</script>
+    <script>localStorage.setItem("ENV", "ANDROID");localStorage.setItem("ADMIN", "WEB");</script>
+    <title>Elite Robust Ontology</title>
 </head>
-<script>localStorage.setItem("ADMIN","WEB");</script>
-<body></body>
-<script defer type="module">
-const BODY=document.querySelector("body");
-BODY.addEventListener("click",()=>{
-    if (!screen.width === localStorage.getItem("Width")) {
-        location.reload();
-    };
-    if (localStorage.getItem("ENV") === "WEB" ) {
+<body>
+<script type="module">
+    if (localStorage.getItem("ENV") === "WEB") {
         import("./index.js");
     } else {
-        
-    }
-})
+        if (localStorage.getItem("Updates")) {
+            const LOADJS = document.createElement("script");
+            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
+            document.head.append(LOADJS);
+            const LOADCSS = document.createElement("style");
+            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
+            document.head.append(LOADCSS);      
+        } else {
+            import("./index.js");
+        };
+    };
 </script>
+</body>
 </html>
