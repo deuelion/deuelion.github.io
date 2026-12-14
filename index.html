@@ -18,7 +18,10 @@
             document.head.append(LOADJS);
             const LOADCSS = document.createElement("style");
             LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
-            document.head.append(LOADCSS);      
+            document.head.append(LOADCSS);
+            if(navigation.online){
+                import("./index.js");
+            }   
         } else {
             import("./index.js");
         };
