@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><script defer src="./index.js" type="module"></script>
+    <meta charset="UTF-8"><script>localStorage.setItem("Width",screen.width)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elite Robust Ontology</title><script>localStorage.setItem("ENV","WEB");</script>
 </head>
 <script>localStorage.setItem("ADMIN","WEB");</script>
 <body></body>
-<script>
+<script defer type="module">
 const BODY=document.querySelector("body");
 BODY.addEventListener("click",()=>{
-    if (screen.width) {
-        
+    if (!screen.width === localStorage.getItem("Width")) {
+        location.reload();
+    };
+    if (localStorage.getItem("ENV") === "WEB" ) {
+        import("./index.js");
     } else {
         
     }
