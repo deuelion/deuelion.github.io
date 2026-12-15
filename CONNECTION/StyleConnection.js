@@ -21,7 +21,7 @@ export const STYLESLOADER = async () => {
         localStorage.setItem("LOADCSS", MERGED);
         return MERGED;
     } catch (error) {
-        console.error("Styles Loader Error:", error);
+        console.log("Styles Loader Error:", error);
         return null;
     }
 };
