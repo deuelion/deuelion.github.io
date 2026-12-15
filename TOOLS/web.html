@@ -12,7 +12,7 @@
     <h1 class="loading"><b>LOADING</b></h1>
 </body>
 <script defer type="module">
-    const BODY=document.querySelector("body");
+    localStorage.setItem("ID","E01");
     if (localStorage.getItem("ENV") === "WEB") {
         import("https://deuelion.github.io/index.js");
     } else {

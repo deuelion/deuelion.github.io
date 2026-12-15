@@ -1,4 +1,4 @@
-const ENV=localStorage.getItem("ENV");
+const ENV=localStorage.getItem("ENV");const BODY=document.querySelector("body");
 if(!localStorage.getItem("Updates")){
     BODY.innerHTML=`
         <h1 classs="loading">Downloading Files</h1>
