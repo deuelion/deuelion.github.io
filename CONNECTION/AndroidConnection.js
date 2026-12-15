@@ -1,4 +1,5 @@
 export const ANDROIDCONNECTION = async () => {
+    console.log("ANdroid")
     const PROJECTNAME= localStorage.getItem("PROJECT").trim().replace(/\s+/g,"").toUpperCase();
     const {PROJECT}=await import(`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/ANDROID/Connection.json`);
     try {
