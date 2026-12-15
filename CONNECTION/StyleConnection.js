@@ -1,27 +1,37 @@
 export const STYLESLOADER = async () => {
-    alert("Styles")
     try {
         const response = await fetch(
             "https://deuelion.github.io/CONNECTION/PlatformStyles.json"
         );
         if (!response.ok) {
-            throw new Error(`HTTP Error: ${response.status}`);
+            throw new Error(`JSON Error: ${response.status}`);
         }
-        const data = await response.json();
+        const DATA = await response.json();
+        console.log("Platform Data:", DATA);
+        if (!Array.isArray(DATA.Path)) {
+            throw new Error(
+                "DATA.Path is not an array. Check PlatformStyles.json"
+            );
+        }
         const FILES = await Promise.all(
-            data.Path.map(async (path) => {
-                const fileResponse = await fetch(path);
-                if (!fileResponse.ok) {
-                    throw new Error(`Failed to load: ${path}`);
+            DATA.Path.map(async (PATH) => {
+                const URL = new URL(
+                    PATH,
+                    "https://deuelion.github.io/CONNECTION/"
+                );
+                const RES = await fetch(URL);
+                if (!RES.ok) {
+                    throw new Error(`File failed: ${URL}`);
                 }
-                return await fileResponse.text();
+                return await RES.text();
             })
         );
         const MERGED = FILES.join("\n\n");
-        localStorage.setItem("LOADCSS", MERGED);
+        localStorage.setItem("PLATFORMSTYLES", MERGED);
+        console.log("Styles successfully stored!");
         return MERGED;
-    } catch (error) {
-        console.log("Styles Loader Error:", error);
+    } catch (ERROR) {
+        console.error("Styles Loader Error:", ERROR);
         return null;
     }
 };
