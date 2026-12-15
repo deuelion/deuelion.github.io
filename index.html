@@ -7,6 +7,9 @@
     <title>Elite Robust Ontology</title>
 </head>
 <body>
+    
+
+</body>
 <script type="module">
     if (localStorage.getItem("ENV") === "WEB") {
         import("./index.js");
@@ -15,15 +18,12 @@
             const LOADJS = document.createElement("script");
             LOADJS.textContent = localStorage.getItem("APPDATA") || "";
             document.head.append(LOADJS);
-
-            const LOADJIS = document.createElement("script");
-            LOADJIS.textContent = localStorage.getItem("PROJECTDATA") || "";
-            document.head.append(LOADJIS);
-
             const LOADCSS = document.createElement("style");
             LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
             document.head.append(LOADCSS);
-
+            const LOADJIS = document.createElement("script");
+            LOADJIS.textContent = localStorage.getItem("PROJECTDATA") || "";
+            document.head.append(LOADJIS);
             if(navigation.online){
                 import("./index.js");
             }  
@@ -32,5 +32,4 @@
         };
     };
 </script>
-</body>
 </html>
