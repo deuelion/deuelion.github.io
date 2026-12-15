@@ -1,4 +1,5 @@
 export const STYLESLOADER = async () => {
+    alert("Styles")
     try {
         const response = await fetch(
             "https://deuelion.github.io/CONNECTION/PlatformStyles.json"
@@ -8,13 +9,11 @@ export const STYLESLOADER = async () => {
         }
         const data = await response.json();
         const FILES = await Promise.all(
-            data.Path.map(async (Path) => {
-                const fileResponse = await fetch(Path);
-
+            data.Path.map(async (path) => {
+                const fileResponse = await fetch(path);
                 if (!fileResponse.ok) {
-                    throw new Error(`Failed to load: ${Path}`);
+                    throw new Error(`Failed to load: ${path}`);
                 }
-
                 return await fileResponse.text();
             })
         );
