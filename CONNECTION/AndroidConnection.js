@@ -23,6 +23,5 @@ export const ANDROIDCONNECTION = async () => {
         } 
     } catch (ERROR) {
         console.error("Styles Loader Error:", ERROR);
-        return null;
     };
 };
