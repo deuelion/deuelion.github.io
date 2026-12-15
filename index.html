@@ -1,20 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07111f">
-    <meta name="description" content="Elite Robust Ontology builds secure, scalable and accessible websites, mobile apps, desktop software and business systems in Mbale, Uganda.">
-    <meta name="keywords" content="Elite Robust Ontology, website development Uganda, software development Mbale, mobile apps, business systems, web applications">
-    <meta property="og:title" content="Elite Robust Ontology — Engineering the Future">
-    <meta property="og:description" content="Digital solutions built for real-world business problems. Websites, applications and custom software.">
-    <meta property="og:type" content="website">
-    <script>localStorage.setItem("Width", screen.width);</script>
+    <meta charset="UTF-8"><script>localStorage.setItem("Width", screen.width);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>localStorage.setItem("ENV", "WEB");localStorage.setItem("ADMIN", "WEB");</script>
+    <script>localStorage.setItem("ENV", "ANDROID");localStorage.setItem("ADMIN", "WEB");</script>
     <title>Elite Robust Ontology</title>
 </head>
 <body>
-<script type="module" src="https://deuelion.github.io/index.js" ></script>
+<script type="module">
+    if (localStorage.getItem("ENV") === "WEB") {
+        import("./index.js");
+    } else {
+        if (localStorage.getItem("Updates")) {
+            const LOADJS = document.createElement("script");
+            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
+            document.head.append(LOADJS);
+            const LOADCSS = document.createElement("style");
+            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
+            document.head.append(LOADCSS);
+            if(navigation.online){
+                import("./index.js");
+            }  
+        } else {
+            import("./index.js");
+        };
+    };
+</script>
 </body>
 </html>
