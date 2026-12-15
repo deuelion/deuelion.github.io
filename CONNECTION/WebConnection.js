@@ -3,7 +3,7 @@ const PROJECTNAME= localStorage.getItem("PROJECT").trim().replace(/\s+/g,"").toU
 const {PROJECT}=await import(`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/WEB/Connection.js`);
 const STYLED=document.createElement("link");STYLED.rel="stylesheet";STYLED.href=`https://deuelion.github.io/LIBRARY/STYLES/Connection.css`;document.head.append(STYLED);
 const STYLES=document.createElement("link");STYLES.rel="stylesheet";STYLES.href=`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/WEB/Connection.css`;document.head.append(STYLES);
-
+localStorage.setItem("Updates",new Date());
 window.BLACKADDICON = BLACKADDICON;
 window.BLACKARROWRIGHTICON = BLACKARROWRIGHTICON;
 window.BLACKBACKICON = BLACKBACKICON;
