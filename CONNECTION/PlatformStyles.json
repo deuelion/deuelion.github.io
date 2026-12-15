@@ -10,5 +10,17 @@
     },
     {
         "Path":"https://deuelion.github.io/LIBRARY/STYLES/MAIN/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/FOOTER/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/DIV/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/HEADER/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/FOOTER/index.css"
     }
 ]
