@@ -17,8 +17,7 @@ export const STYLESLOADER = async () => {
             })
         );
         const MERGED = FILES.join("\n\n");
-        localStorage.setItem("PLATFORMSTYLES", MERGED);
-        console.log("PLATFORM STYLES LOADED SUCCESSFULLY");
+        localStorage.setItem("LOADCSS", MERGED);
         return MERGED;
     } catch (ERROR) {
         console.error("Styles Loader Error:", ERROR);
