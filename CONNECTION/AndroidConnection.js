@@ -5,7 +5,7 @@ export const ANDROIDCONNECTION = async () => {
     try {
         const RESPONSE = await fetch(PROJECT);
         if (!RESPONSE.ok) {
-            throw new Error("Failed to fetch PlatformStyles.json");
+            throw new Error("Failed to fetch Project Javascript.json");
         }
         const DATA = await RESPONSE.json();
         const FILES = await Promise.all(
@@ -23,6 +23,6 @@ export const ANDROIDCONNECTION = async () => {
             location.reload();
         } 
     } catch (ERROR) {
-        console.error("Styles Loader Error:", ERROR);
+        console.log("Project Loader Error:", ERROR);
     };
 };
