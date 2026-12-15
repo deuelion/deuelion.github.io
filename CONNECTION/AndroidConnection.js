@@ -19,7 +19,7 @@ export const ANDROIDCONNECTION = async () => {
         localStorage.setItem("PROJECTDATA", MERGED);
         console.log("Android Project Loaded Successfully!");
         if (!localStorage.getItem("Updates")) {
-            localStorage.setItem("Updates", "TRUE");location.reload();
+            localStorage.setItem("Updates", "TRUE");setTimeout(() => {location.reload();}, 2000); 
         }
     } catch (ERROR) {console.error("Project Loader Error:", ERROR);}
 };
