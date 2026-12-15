@@ -9,18 +9,45 @@
         "Path":"https://deuelion.github.io/LIBRARY/STYLES/BODY/index.css"
     },
     {
-        "Path":"https://deuelion.github.io/LIBRARY/STYLES/MAIN/index.css"
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/DIV/index.css"
     },
     {
         "Path":"https://deuelion.github.io/LIBRARY/STYLES/FOOTER/index.css"
     },
     {
-        "Path":"https://deuelion.github.io/LIBRARY/STYLES/DIV/index.css"
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H1/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H2/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H3/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H4/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H5/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/H6/index.css"
     },
     {
         "Path":"https://deuelion.github.io/LIBRARY/STYLES/HEADER/index.css"
     },
     {
-        "Path":"https://deuelion.github.io/LIBRARY/STYLES/FOOTER/index.css"
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/IFRAME/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/IMG/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/MAIN/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/P/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/VIDEO/index.css"
     }
 ]
