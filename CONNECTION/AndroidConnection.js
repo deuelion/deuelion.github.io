@@ -1,4 +1,4 @@
-const ANDROIDCONNECTION = async () => {
+export const ANDROIDCONNECTION = async () => {
     try {
         const PROJECTNAME = (localStorage.getItem("PROJECT") || "").trim().replace(/\s+/g, "").toUpperCase();
         if (!PROJECTNAME) {throw new Error("Project name is missing.");}
