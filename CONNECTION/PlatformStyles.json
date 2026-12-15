@@ -4,5 +4,11 @@
     },
     {
         "Path":"https://deuelion.github.io/LIBRARY/STYLES/AUDIO/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/BODY/index.css"
+    },
+    {
+        "Path":"https://deuelion.github.io/LIBRARY/STYLES/MAIN/index.css"
     }
 ]
