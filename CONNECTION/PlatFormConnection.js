@@ -33,7 +33,3 @@ const CLICKED=${CLICKED};
 const STYLERS=${STYLERS};
 `;
 localStorage.setItem("APPDATA",DATA);
-//localStorage.setItem("Updates",new Date());
-
-//const DISPLAY=${DIPLAY}
-//const BLACKHOMEICON="${BLACKHOMEICON}";
