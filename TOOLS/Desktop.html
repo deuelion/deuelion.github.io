@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><script>localStorage.setItem("Width", screen.width);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>localStorage.setItem("ENV", "ANDROID");localStorage.setItem("ADMIN", "WEB");</script>
+    <title>Elite Robust Ontology</title>
+</head>
+<body>
+<script type="module">
+    if (localStorage.getItem("ENV") === "WEB") {
+        import("./index.js");
+    } else {
+        if (localStorage.getItem("Updates")) {
+            const LOADJS = document.createElement("script");
+            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
+            document.head.append(LOADJS);
+            const LOADCSS = document.createElement("style");
+            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
+            document.head.append(LOADCSS);
+            if(navigation.online){
+                import("./index.js");
+            }  
+        } else {
+            import("./index.js");
+        };
+    };
+</script>
+</body>
+</html>
