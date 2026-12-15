@@ -1,6 +1,8 @@
 const ENV=localStorage.getItem("ENV");
 if(!localStorage.getItem("Updates")){
-    LOADER.innerHTML="Downloading Content";
+    BODY.innerHTML=`
+        <h1 classs="loading">Downloading Files</h1>
+    `;
 };
 localStorage.setItem("PROJECT",document.querySelector("title").textContent);
 if (ENV === "WEB" ) {

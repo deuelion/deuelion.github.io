@@ -11,8 +11,8 @@
 <body>
     <h1 class="loading"><b>LOADING</b></h1>
 </body>
-<script type="module">
-    const LOADER=document.querySelector(".loading");
+<script defer type="module">
+    const BODY=document.querySelector("body");
     if (localStorage.getItem("ENV") === "WEB") {
         import("https://deuelion.github.io/index.js");
     } else {
