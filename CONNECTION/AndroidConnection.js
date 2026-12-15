@@ -21,7 +21,6 @@ export const ANDROIDCONNECTION = async () => {
         if (!localStorage.getItem("Updates")) {
             location.reload();
         } 
-        return MERGED;
     } catch (ERROR) {
         console.error("Styles Loader Error:", ERROR);
         return null;
