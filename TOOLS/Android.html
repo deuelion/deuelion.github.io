@@ -7,14 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elite Robust Ontology</title>
 </head>
-<style>.loading{position: fixed;top: 50%;left: 50%;transform: translate(-50%, -50%);margin: 0;}</style>
+<style>.loading{position: fixed;top: 50%;left: 50%;transform: translate(-50%, -50%);margin: 0;display: none;}</style>
 <body>
     <h1 class="loading"><b>LOADING</b></h1>
 </body>
 <script type="module">
-    const LOADER=document.querySelector(".loading");
+    const LOADING=document.querySelector(".loading");
     if (localStorage.getItem("ENV") === "WEB") {
-        import("https://deuelion.github.io/index.js");
+        LOADING.style.display = "block";import("https://deuelion.github.io/index.js");
     } else {
         if (localStorage.getItem("Updates")) {
             const LOADJS = document.createElement("script");
@@ -28,7 +28,7 @@
             document.head.append(LOADJIS);
             if (navigator.onLine) {import("./index.js");}
         } else {
-            import("https://deuelion.github.io/index.js");
+            LOADING.style.display = "block";import("https://deuelion.github.io/index.js");
         }
     }
 </script>
