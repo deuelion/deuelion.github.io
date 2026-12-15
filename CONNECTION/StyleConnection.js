@@ -8,11 +8,11 @@ export const STYLESLOADER = async () => {
         }
         const data = await response.json();
         const FILES = await Promise.all(
-            data.Path.map(async (path) => {
-                const fileResponse = await fetch(path);
+            data.Path.map(async (Path) => {
+                const fileResponse = await fetch(Path);
 
                 if (!fileResponse.ok) {
-                    throw new Error(`Failed to load: ${path}`);
+                    throw new Error(`Failed to load: ${Path}`);
                 }
 
                 return await fileResponse.text();
@@ -20,7 +20,6 @@ export const STYLESLOADER = async () => {
         );
         const MERGED = FILES.join("\n\n");
         localStorage.setItem("LOADCSS", MERGED);
-        console.log("All files loaded and merged successfully!");
         return MERGED;
     } catch (error) {
         console.error("Styles Loader Error:", error);
