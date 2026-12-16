@@ -1,4 +1,10 @@
 export const DESKTOPCONNECTION = async () => {
+    const BODY=document.querySelector("body");
+    if(!localStorage.getItem("Updates")){
+        BODY.innerHTML=`
+            <h1 style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap;">COMPLETED</h1>
+        `;
+    };
     try {
         const PROJECTNAME = (localStorage.getItem("PROJECT") || "").trim().replace(/\s+/g, "").toUpperCase();
         if (!PROJECTNAME) {throw new Error("Project name is missing.");}

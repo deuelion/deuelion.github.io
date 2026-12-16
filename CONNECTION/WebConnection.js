@@ -4,6 +4,12 @@ const {PROJECT}=await import(`https://deuelion.github.io/PROJECTS/${PROJECTNAME}
 const STYLED=document.createElement("link");STYLED.rel="stylesheet";STYLED.href=`https://deuelion.github.io/LIBRARY/STYLES/Connection.css`;document.head.append(STYLED);
 const STYLES=document.createElement("link");STYLES.rel="stylesheet";STYLES.href=`https://deuelion.github.io/PROJECTS/${PROJECTNAME}/WEB/Connection.css`;document.head.append(STYLES);
 localStorage.setItem("Updates",new Date());
+const BODY=document.querySelector("body");
+if(!localStorage.getItem("Updates")){
+    BODY.innerHTML=`
+        <h1 style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap;">COMPLETED</h1>
+    `;
+};
 window.BLACKADDICON = BLACKADDICON;
 window.BLACKARROWRIGHTICON = BLACKARROWRIGHTICON;
 window.BLACKBACKICON = BLACKBACKICON;
@@ -28,6 +34,7 @@ window.BLACKSEARCHICON = BLACKSEARCHICON;
 window.DISPLAY = DISPLAY;
 window.CLICKED = CLICKED;
 window.STYLERS = STYLERS;
+
 
 if (localStorage.getItem("ADMIN")) {
     window.PROJECT=PROJECT();
