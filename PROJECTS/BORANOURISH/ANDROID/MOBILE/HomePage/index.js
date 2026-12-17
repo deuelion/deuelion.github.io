@@ -1,20 +1,28 @@
 const ANDROIDMOBILEPAGE=()=>{
     DISPLAY("",`
         <header>
-            <h1>Here</h1>
-            <h1>Here</h1>
-            <h1>Here</h1>
+            <h1 class="LeftText">Good Afternoon</h1>
+            <img class="HomeProfi8le">
         </header>
-        <div>
-        
+        <div class="DivData">
+            <br><br>
+            <h1>What Are You Eating Today?</h1>
         </div>
-
-        <footer>
-            <h1>Here</h1>
-
-            <img id="Tet" src="${BLACKHOMEICON}">
-        </footer>
+        
     `);
-
+    APPICON(".HomeProfi8le",BLACKUSERICON,BLACKUSERICON,()=>{
+    });
+    const DATA=`
+        .LeftText{
+            margin-left:1%;
+        }
+        .HomeProfi8le{
+            margin-right:1%;
+        }
+        .DivData{
+            top:50px;
+        }
+    `;
+    STYLERS(DATA);
 };
 ANDROIDMOBILEPAGE();
