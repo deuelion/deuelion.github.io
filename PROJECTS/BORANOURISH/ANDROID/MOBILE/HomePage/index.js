@@ -1,7 +1,7 @@
 const ANDROIDMOBILEPAGE=()=>{
     DISPLAY("",`
         <header>
-            <h1 class="LeftText">Good Afternoon</h1>
+            <h1 class="LeftText">Good Morning</h1>
             <img class="HomeProfi8le">
         </header>
         <div class="DivData">
