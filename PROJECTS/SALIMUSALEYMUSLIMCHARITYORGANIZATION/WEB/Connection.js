@@ -1,14 +1,10 @@
-export const PROJECT=()=>{
+import { WEBMOBILEHOMEPAGE } from "./Pages.js";
 
-    DISPLAY("",`
-        <header>
-            <h1>Here</h1>
-            <h1>Here</h1>
-            <h1>Here</h1>
-        </header>
-        <footer>
-            <h1>Here</h1>
-        </footer>
-    `);
+export const PROJECT=()=>{
+    if (localStorage.getItem("Width") <= 360) {
+       window.WEBMOBILEHOMEPAGE=WEBMOBILEHOMEPAGE();
+    } else {
+        
+    }
 
 };
