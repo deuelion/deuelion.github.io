@@ -8,7 +8,6 @@ export const POSTDATA=(LINK,NAME,HEADERS,INFO,CALLBACK)=>{
     FETCH(POSTDATALINK,DATA,(RESBACK)=>{
         CHECKER(RESBACK.error === false,()=>{
             CALLBACK(RESBACK.uniqueId);
-        })
-     
+        });
     });
 };
