@@ -2,7 +2,7 @@ import { CREATEDATABASELINK } from "./CREATEDATALINK/index.js";
 import { CREATETABLELINK } from "./CREATETABLELINK/index.js";
 import { EMAILDATALINK } from "./EMAILLINK/index.js";
 import { GETDATALINK } from "./GETLINK/index.js";
-import { PAYTOTADATALINK } from "./PAYTOTALINK";
+import { PAYTOTADATALINK } from "./PAYTOTALINK/index.js";
 import { PESAPALDATALINK } from "./PESAPALDATALINK/index.js";
 import { POSTDATALINK } from "./POSTLINK/index.js";
 import { UPDATEDATALINK } from "./UPDATELINK/index.js";
