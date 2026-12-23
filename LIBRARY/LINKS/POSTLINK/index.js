@@ -1,1 +1,1 @@
-export const POSTDATALINK="";
+export const POSTDATALINK="https://script.google.com/macros/s/AKfycbzENDLW1MWLgUPsed5wC13xhRl0s8B1CoXXR36XOTg9ulbULBzB81nzq0NG2Y1alBYuUA/exec";
