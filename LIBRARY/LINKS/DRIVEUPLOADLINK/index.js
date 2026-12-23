@@ -1,0 +1,1 @@
+export const DRIVEUPLOADLINK="https://script.google.com/macros/s/AKfycbynmnPfbVqXw3Lrx13ERIB8d97EHnTjYcf_q-eS54govXpwgKe1PhVVung5lqeJCKwv/exec";
