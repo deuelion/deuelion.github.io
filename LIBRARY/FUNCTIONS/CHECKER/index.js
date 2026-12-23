@@ -1,3 +1,5 @@
-export const CHECKER=()=>{
-
+export const CHECKER=(TERMS,CALLBACK)=>{
+    if (TERMS) {
+        CALLBACK();
+    };
 };

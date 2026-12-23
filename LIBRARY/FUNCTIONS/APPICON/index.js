@@ -8,4 +8,4 @@ export const APPICON=(NAME,LIGHT,DARK,CALLBACK)=>{
     ELEMENT.addEventListener("click",(ELEMENT)=>{
         CALLBACK(ELEMENT);
     });
-}
+};
