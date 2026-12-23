@@ -3,9 +3,6 @@ export const FETCH = async (LINK,DATA,CALLBACK) => {
         const RESPONSE = await fetch(LINK, {
             method: "POST",
             mode: "cors",
-            headers: {
-                "Content-Type": "application/json"
-            },
             body: JSON.stringify(DATA)
         });
         if (!RESPONSE.ok) {
