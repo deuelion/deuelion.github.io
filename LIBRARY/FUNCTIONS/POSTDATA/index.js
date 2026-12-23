@@ -6,6 +6,9 @@ export const POSTDATA=(LINK,NAME,HEADERS,INFO,CALLBACK)=>{
         "Data":INFO
     }
     FETCH(POSTDATALINK,DATA,(RESBACK)=>{
-        CALLBACK(RESBACK);
+        CHECKER(RESBACK.error === false,()=>{
+            CALLBACK(RESBACK.uniqueId);
+        })
+     
     });
 };
