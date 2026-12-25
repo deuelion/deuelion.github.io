@@ -31,8 +31,8 @@
 <body></body>
 <script type="module">
     const BODY = document.querySelector("body");const APP_NAME = document.title;const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
-    const APP_LOGO = "./logo.png";const MODE = sessionStorage.getItem("MODE") || "LIGHT";
-    document.documentElement.dataset.mode = MODE;localStorage.setItem("PROJECT",document.querySelector("title").textContent);
+    const APP_LOGO = "./logo.png";const MODER = sessionStorage.getItem("MODE") || "LIGHT";
+    document.documentElement.dataset.mode = MODER;localStorage.setItem("PROJECT",document.querySelector("title").textContent);
     BODY.innerHTML = `
         <div class="splash">
             <div class="ambient"></div>
