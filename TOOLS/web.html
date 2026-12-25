@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";sessionStorage.setItem("MODE", MODE);document.documentElement.style.colorScheme = MODE.toLowerCase();</script>
-    <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "WEB");localStorage.setItem("ADMIN", "WEB");</script>
+    <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "WEB");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Engineering the Future, One Solution at a Time.">
     <title>Elite Robust Ontology</title>
@@ -18,14 +18,11 @@
         .logo-container {width: 100px;height: 100px;margin-bottom: 32px;position: relative;}
         .logo-ring {position: absolute;inset: -8px;border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);border-radius: 30px;transform: rotate(-12deg);}
         .logo {width: 100%;height: 100%;border-radius: 23px;overflow: hidden;box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 25%, transparent);animation: floating 4s ease-in-out infinite;}
-        .logo img {width: 100%;height: 100%;object-fit: cover;}
-        .app-name {font-size: clamp(25px, 7vw, 34px);font-weight: 750;letter-spacing: -1px;}
-        .tagline {max-width: 280px;margin-top: 12px;font-size: 13px;line-height: 1.7;color: var(--muted);}
-        .loading {width: 130px;margin-top: 58px;}
+        .logo img {width: 100%;height: 100%;object-fit: cover;}.app-name {font-size: clamp(25px, 7vw, 34px);font-weight: 750;letter-spacing: -1px;}
+        .tagline {max-width: 280px;margin-top: 12px;font-size: 13px;line-height: 1.7;color: var(--muted);}.loading {width: 130px;margin-top: 58px;}
         .progress {height: 2px;width: 100%;background: color-mix(in srgb, var(--text) 10%, transparent);border-radius: 20px;overflow: hidden;}
         .progress span {display: block;height: 100%;width: 35%;background: linear-gradient(90deg, var(--accent), var(--secondary));animation: progress 1.8s ease-in-out infinite;}
-        .loading-text {margin-top: 13px;font-size: 9px;letter-spacing: 2.5px;color: var(--muted);}
-        .footer {position: absolute;bottom: 28px;font-size: 9px;letter-spacing: 2px;color: var(--muted);opacity: .7;}
+        .loading-text {margin-top: 13px;font-size: 9px;letter-spacing: 2.5px;color: var(--muted);}.footer {position: absolute;bottom: 28px;font-size: 9px;letter-spacing: 2px;color: var(--muted);opacity: .7;}
         @keyframes progress {from{transform: translateX(-110%);}to { transform: translateX(390%);}}@keyframes floating {0%, 100% {transform: translateY(0);}50% { transform: translateY(-6px);}}
         @keyframes reveal {from {opacity: 0; transform: translateY(12px);}to {opacity: 1; transform: translateY(0);}}
         @keyframes ambient {from { transform: scale(.85); }to { transform: scale(1.2);}}
@@ -65,8 +62,9 @@
             </footer>
         </div>
     `;
-    document.querySelector(".app-name").textContent = APP_NAME;
-    document.querySelector(".tagline").textContent = APP_TAGLINE;
-    import("https://deuelion.github.io/index.js");
+    document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
+    import("https://deuelion.github.io/index.js")
+    .then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}})
+    .catch(console.error);
 </script>
 </html>
