@@ -1,5 +1,6 @@
 import { WEBMOBILEBOOKINGPAGE } from "../BookingPage/index.js";
 export const WEBMOBILEPAGE=()=>{
+    window.WEBMOBILEBOOKINGPAGE=WEBMOBILEBOOKINGPAGE;
     DISPLAY("",`
             <header>
                 <img class="Logo">
