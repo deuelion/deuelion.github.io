@@ -17,4 +17,6 @@ const ANDROIDMOBILEPAGE=()=>{
     `);
 
 };
-ANDROIDMOBILEPAGE();
+const ERANDES =()=>{
+    ANDROIDMOBILEPAGE();
+};
