@@ -8,7 +8,7 @@ export const WEBMOBILEPAGE=()=>{
         </header> 
     `);
     APPICON(".Logo",BLACKBACKICON,BLACKBACKICON,()=>{});
-    CLICKED(".Logo",()=>{ROUTE("",WEBMOBILEBOOKINGPAGE(),"WEBMOBILEPAGE");});
+    CLICKED(".Logo",()=>{ROUTE("",WEBMOBILEBOOKINGPAGE,"WEBMOBILEPAGE");});
     const DATA=`
         .MenuIcon{
             width: 20px;
