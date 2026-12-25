@@ -59,7 +59,7 @@
     `;
     document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
     if (localStorage.getItem("Updates")) {
-           ROUTECSS(localStorage.getItem("LOADCSS"));ROUTEJS(localStorage.getItem("PROJECTDATA"));ERANDES();AUTORUN();ROUTEJS(localStorage.getItem("APPDATA"));
+        ROUTEJS(localStorage.getItem("APPDATA"));ROUTECSS(localStorage.getItem("LOADCSS"));ROUTEJS(localStorage.getItem("PROJECTDATA"));ERANDES();if (navigator.onLine) {import("https://deuelion.github.io/index.js").then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}}).catch(console.error);} 
     } else if (navigator.onLine) {
         import("https://deuelion.github.io/index.js").then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}}).catch(console.error);
     } else {
