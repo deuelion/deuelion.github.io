@@ -80,7 +80,6 @@ window.REDUX=REDUX;
 window.UPDATEDATA=UPDATEDATA;
 window.EMAILDATA=EMAILDATA;
 window.DRIVEUPLOADLINK=DRIVEUPLOADLINK;
-
 if (localStorage.getItem("ADMIN")) {
     window.PROJECT=PROJECT();
 };
