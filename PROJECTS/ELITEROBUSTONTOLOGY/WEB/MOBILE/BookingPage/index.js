@@ -9,7 +9,7 @@ export const WEBMOBILEBOOKINGPAGE=()=>{
         </header> 
     `);
     APPICON(".Logo",BLACKBACKICON,BLACKBACKICON,()=>{});
-    CLICKED(".Logo",()=>{ROUTE("",WEBMOBILEPAGE,"PAGEONE");});
+    CLICKED(".Logo",()=>{ROUTE("",WEBMOBILEPAGE,"WEBMOBILEPAGE");});
     const DATA=`
         .MenuIcon{
             width: 20px;
