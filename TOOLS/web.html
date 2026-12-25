@@ -9,8 +9,7 @@
     <title>Elite Robust Ontology</title>
     <style>
         :root {--bg: #080a12;--text: #ffffff;--muted: #8993aa;--accent: #7867ff;--secondary: #28d9ff;}
-        [data-mode="LIGHT"] {--bg: #f7f8fc;--text: #171927;--muted: #85899a;--accent: #6554e8;--secondary: #168dbb;}
-        * {margin: 0;padding: 0;box-sizing: border-box;}
+        [data-mode="LIGHT"] {--bg: #f7f8fc;--text: #171927;--muted: #85899a;--accent: #6554e8;--secondary: #168dbb;}* {margin: 0;padding: 0;box-sizing: border-box;}
         body {width: 100%;height: 100vh;height: 100dvh;overflow: hidden;background: var(--bg);color: var(--text);font-family: Arial, sans-serif;}
         .splash {width: 100%;height: 100%;display: flex;align-items: center;justify-content: center;position: relative;overflow: hidden;}
         .ambient {position: absolute;width: 260px;height: 260px;background: var(--accent);border-radius: 50%;filter: blur(120px);opacity: .13;animation: ambient 5s ease-in-out infinite alternate;}
@@ -32,11 +31,9 @@
 </head>
 <body></body>
 <script type="module">
-    const BODY = document.querySelector("body");
-    const APP_NAME = document.title;
+    const BODY = document.querySelector("body");const APP_NAME = document.title;
     const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
-    const APP_LOGO = "./logo.png";
-    const MODE = sessionStorage.getItem("MODE") || "LIGHT";
+    const APP_LOGO = "./logo.png";const MODE = sessionStorage.getItem("MODE") || "LIGHT";
     document.documentElement.dataset.mode = MODE;
     BODY.innerHTML = `
         <div class="splash">
@@ -63,8 +60,6 @@
         </div>
     `;
     document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
-    import("https://deuelion.github.io/index.js")
-    .then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}})
-    .catch(console.error);
+    import("https://deuelion.github.io/index.js");
 </script>
 </html>
