@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";sessionStorage.setItem("MODE", MODE);document.documentElement.style.colorScheme = MODE.toLowerCase();</script>
-    <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "WEB");</script>
+    <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "WEB");localStorage.setItem("ADMIN", "WEB");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Engineering the Future, One Solution at a Time.">
     <title>Elite Robust Ontology</title>
@@ -34,7 +34,7 @@
     const BODY = document.querySelector("body");const APP_NAME = document.title;
     const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
     const APP_LOGO = "./logo.png";const MODE = sessionStorage.getItem("MODE") || "LIGHT";
-    document.documentElement.dataset.mode = MODE;
+    document.documentElement.dataset.mode = MODE;localStorage.setItem("PROJECT",document.querySelector("title").textContent);
     BODY.innerHTML = `
         <div class="splash">
             <div class="ambient"></div>
@@ -60,6 +60,6 @@
         </div>
     `;
     document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
-    import("https://deuelion.github.io/index.js");
+    import("https://deuelion.github.io/CONNECTION/WebConnection.js");
 </script>
 </html>
