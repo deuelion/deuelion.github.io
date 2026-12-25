@@ -1,15 +1,19 @@
 export const ROUTE = (NEWPAGE, FUNCTION, FUNCTIONBACK) => {
-    sessionStorage.setItem("PreviousPage", FUNCTIONBACK.toString());
-    if (NEWPAGE) {
-        history.pushState({ data: FUNCTION() }, "", "");
-    } else {
-        history.replaceState({ data: FUNCTION() }, "", "");
+    if (!window.ROUTECALLBACK) {
+        window.ROUTECALLBACK = null;
+        window.addEventListener("popstate", () => {
+            if (typeof window.ROUTECALLBACK === "function") {
+                window.ROUTECALLBACK();
+            }
+        });
     }
-    window.addEventListener("popstate", () => {
-        const previousPageFunction = sessionStorage.getItem("PreviousPage");
-        if (previousPageFunction) {
-            const func = new Function("return (" + previousPageFunction + ")")();
-            func();
-        }
-    });
+    window.ROUTECALLBACK = FUNCTIONBACK;
+    if (NEWPAGE) {
+        history.pushState({}, "", "");
+    } else {
+        history.replaceState({}, "", "");
+    }
+    if (typeof FUNCTION === "function") {
+        FUNCTION();
+    }
 };
