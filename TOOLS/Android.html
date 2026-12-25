@@ -2,95 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";sessionStorage.setItem("MODE", MODE);document.documentElement.style.colorScheme = MODE.toLowerCase();</script>
+    <script>localStorage.setItem("ENV", "ANDROID");localStorage.setItem("Config","f3be20b4-2c39-4c6a-b6f5-76ded0d8e655");</script>
+    <script>const ROUTECSS = (e) => {const t = document.createElement("style");t.textContent = e;document.head.appendChild(t);};const ROUTEJS = (e) => {const t = document.createElement("script");t.textContent = e;document.head.appendChild(t);};</script>
+    <script type="module">ROUTEJS(localStorage.getItem("ERANDCONFIG"));localStorage.setItem("Version", "Erandix01");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bora Nourish</title>
-    <style>
-        .loading {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            margin: 0;
-            display: none;
+    <style>body{position: fixed;overflow: hidden;text-align: center;}#OffLineHeading {margin: 25%;color: red;text-align: center;}#OffLineButton {margin: 25%;width: 50%;height: 50px;outline: none;background: green;border: none;color: #fff;border-radius: 50px;}</style>
+    <script type="module">
+        if (localStorage.getItem("Packaged")) {
+            ERANDES();AUTORUN();
+        } else if (!navigator.onLine) {
+            import("./index.js")
+                .then((o) => {
+                    if (typeof o.FUCKCONNECTION === "function") {
+                        o.FUCKCONNECTION();
+                    }
+                })
+                .catch(console.error);
+        } else {
+            const e = document.querySelector("body");
+            e.innerHTML = `
+                <h1 id="OffLineHeading">WARNING</h1>
+                <p>
+                    Your Offline, Please Check Your Internet Connection.
+                </p>
+                <button id="OffLineButton">
+                    Retry
+                </button>
+            `;
+            document.querySelector("#OffLineButton").addEventListener("click", () => {location.reload();});
         }
-    </style>
-    <script>
-        const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";
-        sessionStorage.setItem("MODE", MODE);
-        document.documentElement.style.colorScheme = MODE.toLowerCase();
-
-        localStorage.setItem("Width", String(screen.width));
-        localStorage.setItem("ENV", "ANDROID");
     </script>
+    <title>Erandix</title>
 </head>
 <body>
-    <h1 class="loading"><b>LOADING</b></h1>
-
-    <script type="module">
-    const loading = document.querySelector(".loading");
-    const env = localStorage.getItem("ENV");
-    const remoteEntry = "https://deuelion.github.io/index.js";
-
-    function showLoading() {
-        if (loading) loading.style.display = "block";
-    }
-
-    function isLoadableScriptUrl(value) {
-        if (!value) return false;
-        try {
-            const url = new URL(value, window.location.href);
-            return ["http:", "https:", "blob:", "data:"].includes(url.protocol);
-        } catch {
-            return false;
-        }
-    }
-
-    function loadScript(label, src) {
-        return new Promise((resolve) => {
-            if (!isLoadableScriptUrl(src)) {
-                console.warn(`Skipping ${label}: invalid or empty script URL`, src);
-                resolve(false);
-                return;
-            }
-
-            const script = document.createElement("script");
-            script.src = src;
-            script.onload = () => resolve(true);
-            script.onerror = () => {
-                console.error(`Failed to load ${label} script:`, src);
-                resolve(false);
-            };
-            document.head.appendChild(script);
-        });
-    }
-
-    async function boot() {
-        if (env === "WEB") {
-            showLoading();
-            await import(remoteEntry);
-            return;
-        }
-
-        if (localStorage.getItem("Updates")) {
-            const appData = localStorage.getItem("APPDATA");
-            const projectData = localStorage.getItem("PROJECTDATA");
-
-            await loadScript("APPDATA", appData);
-            await loadScript("PROJECTDATA", projectData);
-
-            if (navigator.onLine) {
-                showLoading();
-                await import(remoteEntry);
-            }
-        } else {
-            showLoading();
-            await import(remoteEntry);
-        }
-    }
-
-    boot().catch((err) => {
-        console.error("Failed to initialize Bora Nourish:", err);
-    });
-</script>
 </body>
 </html>

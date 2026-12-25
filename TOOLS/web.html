@@ -67,24 +67,6 @@
     `;
     document.querySelector(".app-name").textContent = APP_NAME;
     document.querySelector(".tagline").textContent = APP_TAGLINE;
-    const LOADING = document.querySelector(".splash");
-    if (localStorage.getItem("ENV") === "WEB") {
-        import("https://deuelion.github.io/index.js");
-    } else {
-        if (localStorage.getItem("Updates")) {
-            const LOADJS = document.createElement("script");
-            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
-            document.head.append(LOADJS);
-            const LOADCSS = document.createElement("style");
-            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
-            document.head.append(LOADCSS);
-            const LOADJIS = document.createElement("script");
-            LOADJIS.textContent = localStorage.getItem("PROJECTDATA") || "";
-            document.head.append(LOADJIS);
-            if (navigator.onLine) {import("https://deuelion.github.io/index.js");}
-        } else {
-            import("https://deuelion.github.io/index.js");
-        }
-    }
+    import("https://deuelion.github.io/index.js");
 </script>
 </html>
