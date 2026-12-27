@@ -3,22 +3,23 @@ export const PAGEONE=()=>{
     window.PAGETWO=PAGETWO;
     DISPLAY("",`
         <header>
-            <img class="Logo">
+            <img class="Logo" src="${ELITELOGO}" >
             <h1 class="Name">Elite Robust Ontology</h1>
             <button class="BookButton">BookNow</button>
             <img class="MenuIcon">
         </header> 
         <div class="DataHolder">
+            <img class="CompanyLogo" src="${ELITELOGO}"/>
             <div class="MottoDiv">
                 <h1>Imagine</h1>
                 <h1>Innovate</h1>
                 <h1>Inspire</h1>
             </div>
+            
         </div>
     `);
-    APPICON(".Logo",SALIMULOGO,SALIMULOGO,()=>{});
     APPICON(".MenuIcon",BLACKMENUICON,BLACKMENUICON,()=>{});
-    CLICKED(".BookButton",()=>{ROUTE(" ",PAGETWO,"PAGEONE");});
+    CLICKED(".BookButton",()=>{ROUTE(" ",PAGETWO,PAGETWO)});
     const DATA=`
         .MenuIcon{
             width: 20px;
@@ -45,8 +46,12 @@ export const PAGEONE=()=>{
         .MottoDiv{
             position: relative;
             display: inline-flex;
-            background: red;
+            background: transparent;
             height: 50px;
+        }
+        .CompanyLogo{
+            width: 50%;
+            height: 30%;
         }
     `;
     STYLERS(DATA);
