@@ -1,22 +1,26 @@
 import { WEBMOBILEBOOKINGPAGE } from "../BookingPage/index.js";
 export const WEBMOBILEPAGE=()=>{
     window.WEBMOBILEBOOKINGPAGE=WEBMOBILEBOOKINGPAGE;
-    DISPLAY("",`
-        <header>
+        DISPLAY("",`
+            <header>
                 <img class="Logo" src="${ELITELOGO}" >
                 <h1 class="Name">Elite Robust Ontology</h1>
                 <button class="BookButton">BookNow</button>
                 <img class="MenuIcon">
-        </header> 
-        <div class="DataHolder">
+            </header> 
+            <div class="DataHolder">
                 <img class="CompanyLogo" src="${ELITELOGO}"/>
                 <div class="MottoDiv">
                     <h1>Imagine</h1>
                     <h1>Innovate</h1>
                     <h1>Inspire</h1>
                 </div>
+                <div>
+                    <p class="BriefAbout">Elite Robust Ontology is a software development company located in Mbale Uganda that has advanced in the building of Mobile Apps,Desktop Apps and Websites Using Cloud Native Technology to build real life problem solvers for your company.</p>
+                </div>
+                
             </div>
-    `);
+        `);
         APPICON(".MenuIcon",BLACKMENUICON,BLACKMENUICON,()=>{});
         CLICKED(".BookButton",()=>{ROUTE(" ",WEBMOBILEBOOKINGPAGE,WEBMOBILEPAGE)});
         const DATA=`
@@ -52,6 +56,11 @@ export const WEBMOBILEPAGE=()=>{
                 width: 50%;
                 height: 30%;
             }
+            .BriefAbout{
+                text-align: left;
+                margin: 1.5%;
+                font-size: 16px;
+            }
         `;
-    STYLERS(DATA);
+        STYLERS(DATA);
 };
