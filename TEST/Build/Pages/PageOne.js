@@ -19,8 +19,12 @@ export const PAGEONE=()=>{
                 <p class="BriefAbout">Elite Robust Ontology is a software development company located in Mbale Uganda that has advanced in the building of Mobile Apps,Desktop Apps and Websites Using Cloud Native Technology to build real life problem solvers for your company.</p>
             </div>
             <h1>Our Services</h1>
-           
-
+            <div class="HomeServicesSection">
+                <div class="ServiceDivs"></div>
+                <div class="ServiceDivs"></div>
+                <div class="ServiceDivs"></div>
+                <div class="ServiceDivs"></div>
+            </div>
         </div>
     `);
     APPICON(".MenuIcon",BLACKMENUICON,BLACKMENUICON,()=>{});
@@ -65,6 +69,20 @@ export const PAGEONE=()=>{
         }
         .DataDiv{
             height: auto;
+        }
+        .HomeServicesSection{
+            width: 95%;
+            height: 300px;
+            background-color: transparent;
+            margin-bottom: 2%;
+        }
+        .ServiceDivs{
+            width: 45%;
+            height: 135px;
+            background-color: blue;
+            display: inline-table;
+            margin: 2%;
+            border-radius: 5px;
         }
     `;
     STYLERS(DATA);
