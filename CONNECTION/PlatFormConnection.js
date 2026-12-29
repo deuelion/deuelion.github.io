@@ -92,5 +92,6 @@ const LOCATOR=${LOCATOR};
 const SPACEDWORDS=${SPACEDWORDS};
 const TIMEZONE=${TIMEZONE};
 const COPY=${COPY};
+const DESPACEDWORDS=${DESPACEDWORDS};
 `;
 localStorage.setItem("APPDATA",DATA);
