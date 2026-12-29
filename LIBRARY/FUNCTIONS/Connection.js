@@ -6,19 +6,26 @@ import { EMAILDATA } from "./EMAILDATA/index.js";
 import { FETCH } from "./FETCH/index.js";
 import { FUNCTIONED } from "./FUNCTIONED/index.js";
 import { GETDATA } from "./GETDATA/index.js";
+import { GROUP } from "./GROUP/index.js";
 import { HIDER } from "./HIDER/index.js";
 import { INDEXGET } from "./INDEXGET/index.js";
 import { INDEXSTORE } from "./INDEXSTORE/index.js";
+import { INSPECTION } from "./INSPECTION/index.js";
 import { JSONADDER } from "./JSONADDER/index.js";
+import { JSONIFICATION } from "./JSONIFICATION/index.js";
 import { JSONREMOVER } from "./JSONREMOVER/index.js";
 import { LOCALGET } from "./LOCALGET/index.js";
 import { LOCALSTORE } from "./LOCALSTORE/index.js";
+import { LOCATOR } from "./LOCATOR/index.js";
 import { PAYTOTA } from "./PAYTOTA/index.js";
 import { POSTDATA } from "./POSTDATA/index.js";
 import { REDUX } from "./REDUX/index.js";
 import { REPEATER } from "./REPEATER/index.js";
 import { ROUTE } from "./ROUTE/index.js";
+import { SPACEDWORDS } from "./SPACEWORDS/index.js";
 import { STYLERS } from "./STYLERS/index.js";
+import { TIMEZONE } from "./TIMEZONE/index.js";
 import { UPDATEDATA } from "./UPDATEDATA/index.js";
 
-export{DISPLAY,STYLERS,CLICKED,APPICON,CHECKER,LOCALGET,LOCALSTORE,INDEXGET,INDEXSTORE,PAYTOTA,POSTDATA,GETDATA,FUNCTIONED,FETCH,REDUX,UPDATEDATA,EMAILDATA,ROUTE,HIDER,JSONADDER,JSONREMOVER,REPEATER};
+
+export{DISPLAY,STYLERS,CLICKED,APPICON,CHECKER,LOCALGET,LOCALSTORE,INDEXGET,INDEXSTORE,PAYTOTA,POSTDATA,GETDATA,FUNCTIONED,FETCH,REDUX,UPDATEDATA,EMAILDATA,ROUTE,HIDER,JSONADDER,JSONREMOVER,REPEATER,GROUP,INSPECTION,JSONIFICATION,LOCATOR,SPACEDWORDS,TIMEZONE};
