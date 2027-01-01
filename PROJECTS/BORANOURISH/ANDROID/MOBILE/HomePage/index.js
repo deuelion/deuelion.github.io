@@ -9,7 +9,7 @@ const ANDROIDMOBILEPAGE=()=>{
             <h1>What Are You Eating Today?</h1>
         </div>
     `);
-    APPICON(".HomeProfi8le",BLACKUSERICON,BLACKUSERICON,()=>{
+    APPICONER(".HomeProfi8le",BLACKUSERICON,BLACKUSERICON,()=>{
     });
     const DATA=`
         .LeftText{

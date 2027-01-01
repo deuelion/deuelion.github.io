@@ -8,7 +8,7 @@ export const WEBMOBILEBOOKINGPAGE=()=>{
             <button class="BookButton">Email</button>
         </header> 
     `);
-    APPICON(".Logo",BLACKBACKICON,BLACKBACKICON,()=>{});
+    APPICONER(".Logo",BLACKBACKICON,BLACKBACKICON,()=>{});
     CLICKED(".Logo",()=>{ROUTE("",WEBMOBILEPAGE,"WEBMOBILEPAGE");});
     const DATA=`
         .MenuIcon{

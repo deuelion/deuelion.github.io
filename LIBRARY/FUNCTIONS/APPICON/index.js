@@ -1,4 +1,4 @@
-export const APPICON=(NAME,LIGHT,DARK,CALLBACK)=>{
+export const APPICONER=(NAME,LIGHT,DARK,CALLBACK)=>{
     const ELEMENT=document.querySelector(NAME);
     if (sessionStorage.getItem("MODE") === "DARK" ) {
         ELEMENT.src=LIGHT;

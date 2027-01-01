@@ -27,7 +27,7 @@ export const WEBMOBILEPAGE=()=>{
             </div>
         </div>
     `);
-    APPICON(".MenuIcon",BLACKMENUICON,BLACKMENUICON,()=>{});
+    APPICONER(".MenuIcon",BLACKMENUICON,BLACKMENUICON,()=>{});
     CLICKED(".BookButton",()=>{ROUTE(" ",WEBMOBILEBOOKINGPAGE,WEBMOBILEPAGE)});
     const DATA=`
         .MenuIcon{
