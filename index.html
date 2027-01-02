@@ -1,66 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <script>const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";sessionStorage.setItem("MODE", MODE);document.documentElement.style.colorScheme = MODE.toLowerCase();</script>
-    <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "WEB");localStorage.setItem("ADMIN", "WEB");</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Engineering the Future, One Solution at a Time.">
-    <title>Elite Robust Ontology</title>
-    <style>
-        :root {--bg: #080a12;--text: #ffffff;--muted: #8993aa;--accent: #7867ff;--secondary: #28d9ff;}
-        [data-mode="LIGHT"] {--bg: #f7f8fc;--text: #171927;--muted: #85899a;--accent: #6554e8;--secondary: #168dbb;}* {margin: 0;padding: 0;box-sizing: border-box;}
-        body {width: 100%;height: 100vh;height: 100dvh;overflow: hidden;background: var(--bg);color: var(--text);font-family: Arial, sans-serif;}
-        .splash {width: 100%;height: 100%;display: flex;align-items: center;justify-content: center;position: relative;overflow: hidden;}
-        .ambient {position: absolute;width: 260px;height: 260px;background: var(--accent);border-radius: 50%;filter: blur(120px);opacity: .13;animation: ambient 5s ease-in-out infinite alternate;}
-        .content {display: flex;flex-direction: column;align-items: center;text-align: center;padding: 25px;z-index: 1;animation: reveal .9s ease both;}
-        .logo-container {width: 100px;height: 100px;margin-bottom: 32px;position: relative;}
-        .logo-ring {position: absolute;inset: -8px;border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);border-radius: 30px;transform: rotate(-12deg);}
-        .logo {width: 100%;height: 100%;border-radius: 23px;overflow: hidden;box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 25%, transparent);animation: floating 4s ease-in-out infinite;}
-        .logo img {width: 100%;height: 100%;object-fit: cover;}.app-name {font-size: clamp(25px, 7vw, 34px);font-weight: 750;letter-spacing: -1px;}
-        .tagline {max-width: 280px;margin-top: 12px;font-size: 13px;line-height: 1.7;color: var(--muted);}.loading {width: 130px;margin-top: 58px;}
-        .progress {height: 2px;width: 100%;background: color-mix(in srgb, var(--text) 10%, transparent);border-radius: 20px;overflow: hidden;}
-        .progress span {display: block;height: 100%;width: 35%;background: linear-gradient(90deg, var(--accent), var(--secondary));animation: progress 1.8s ease-in-out infinite;}
-        .loading-text {margin-top: 13px;font-size: 9px;letter-spacing: 2.5px;color: var(--muted);}.footer {position: absolute;bottom: 28px;font-size: 9px;letter-spacing: 2px;color: var(--muted);opacity: .7;}
-        @keyframes progress {from{transform: translateX(-110%);}to { transform: translateX(390%);}}@keyframes floating {0%, 100% {transform: translateY(0);}50% { transform: translateY(-6px);}}
-        @keyframes reveal {from {opacity: 0; transform: translateY(12px);}to {opacity: 1; transform: translateY(0);}}
-        @keyframes ambient {from { transform: scale(.85); }to { transform: scale(1.2);}}
-        @media(max-height: 550px) {.logo-container {width: 65px;height: 65px;margin-bottom: 18px;}.loading{margin-top: 25px;}.footer{bottom: 10px;}}
-        @media(prefers-reduced-motion: reduce) {*, *::before, *::after {animation: none !important;}}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="ERO Framework by Elite Robust Ontology. A modern, lightweight framework for building powerful, scalable and cloud-connected applications.">
+<meta name="keywords" content="ERO Framework, Elite Robust Ontology, JavaScript Framework, Web Development, Cloud Native, Software Development">
+<meta name="author" content="Elite Robust Ontology">
+<title>ERO Framework | Elite Robust Ontology</title>
+
+<style>
+:root{
+ --bg:#080d18;
+ --surface:#101a2b;
+ --surface2:#142238;
+ --text:#f4f7ff;
+ --muted:#9baac0;
+ --primary:#687cff;
+ --cyan:#00d5ff;
+ --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+nav{
+ height:76px;display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:rgba(8,13,24,.93);
+ backdrop-filter:blur(16px);z-index:10;
+ padding:0 5%;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.navbtn{
+ background:var(--primary);padding:10px 19px;
+ border-radius:8px;color:white!important;
+}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+ min-height:660px;display:grid;place-items:center;
+ text-align:center;position:relative;overflow:hidden;
+ padding:100px 20px;
+ background:
+ radial-gradient(ellipse at 50% 20%,rgba(75,102,255,.19),transparent 60%);
+}
+.hero:before{
+ content:"";position:absolute;width:500px;height:500px;
+ border:1px solid rgba(0,213,255,.08);
+ border-radius:50%;top:40px;
+}
+.tag{
+ display:inline-block;padding:7px 15px;
+ border:1px solid rgba(0,213,255,.3);
+ color:var(--cyan);border-radius:30px;
+ font-size:12px;margin-bottom:25px;
+ background:rgba(0,213,255,.05);
+}
+.hero h1{
+ font-size:clamp(43px,7vw,82px);
+ line-height:1.05;letter-spacing:-4px;
+ max-width:850px;margin:auto;
+}
+.gradient{
+ background:linear-gradient(90deg,#788cff,#00d5ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+ color:var(--muted);max-width:650px;
+ margin:25px auto 32px;font-size:17px;
+}
+.actions{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.btn{
+ padding:13px 23px;border-radius:8px;
+ font-size:14px;font-weight:700;display:inline-block;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--primary);color:white}
+.secondary{border:1px solid var(--border);color:white}
+.terminal{
+ max-width:680px;margin:65px auto 0;
+ background:#0b1322;border:1px solid var(--border);
+ border-radius:13px;text-align:left;overflow:hidden;
+ box-shadow:0 25px 80px #0008;
+}
+.terminal-head{
+ padding:13px 17px;border-bottom:1px solid var(--border);
+ color:var(--muted);font-size:12px;
+}
+.dots{display:inline-flex;gap:6px;margin-right:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#65748b}
+.terminal pre{
+ padding:24px;overflow:auto;color:#a9c8e8;
+ font-size:13px;line-height:1.9;
+}
+.green{color:#7fe0ac}
+.blue{color:#7caeff}
+.purple{color:#c39cff}
+section{padding:90px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.section-head h2{font-size:clamp(29px,4vw,43px);margin:10px 0}
+.section-head p{color:var(--muted);max-width:600px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ padding:27px;background:var(--surface);
+ border:1px solid var(--border);border-radius:13px;
+ transition:.25s;
+}
+.card:hover{border-color:#687cff;transform:translateY(-5px)}
+.card .icon{font-size:27px;margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted)}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;
+}
+.about h2{font-size:40px;line-height:1.2;margin:12px 0 20px}
+.about p{color:var(--muted);margin-bottom:17px}
+.check{color:var(--cyan);margin-right:9px}
+.about-panel{
+ background:linear-gradient(145deg,#142647,#0d1525);
+ border:1px solid var(--border);border-radius:18px;padding:35px;
+}
+.about-panel h3{font-size:22px;margin-bottom:20px}
+.stack-item{
+ padding:15px;margin:10px 0;border:1px solid var(--border);
+ border-radius:8px;background:#0b1424;
+ font-size:14px;
+}
+.stack-item span{color:var(--cyan);margin-right:10px}
+.code-section{background:#0b1220}
+.code-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.code-layout h2{font-size:37px;margin:12px 0}
+.code-layout p{color:var(--muted)}
+.codebox{
+ background:#070c15;border:1px solid var(--border);
+ border-radius:12px;overflow:hidden;
+}
+.codebox header{padding:13px 18px;border-bottom:1px solid var(--border);color:var(--muted);font-size:12px}
+.codebox pre{padding:22px;overflow:auto;font-size:13px;color:#b9d3ef;line-height:1.9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border-top:2px solid var(--primary);padding:23px;background:var(--surface);border-radius:8px}
+.number{font-size:28px;font-weight:900;color:var(--cyan)}
+.step h3{margin:12px 0 8px}
+.step p{font-size:14px;color:var(--muted)}
+.cta{
+ padding:65px 25px;text-align:center;
+ border:1px solid rgba(104,124,255,.25);
+ background:radial-gradient(ellipse at center,#192c53,#0c1424);
+ border-radius:20px;
+}
+.cta h2{font-size:36px;margin-bottom:13px}
+.cta p{color:var(--muted);margin-bottom:25px}
+footer{padding:35px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--cyan)}
+@media(max-width:800px){
+ .navlinks{
+ display:none;position:absolute;top:76px;left:0;width:100%;
+ background:#0c1424;padding:25px;flex-direction:column;
+ border-bottom:1px solid var(--border)
+ }
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .about,.code-layout{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .hero{min-height:600px}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .hero h1{letter-spacing:-2px}
+ .about h2,.code-layout h2{font-size:31px}
+ .cta h2{font-size:29px}
+}
+</style>
 </head>
-<link rel="stylesheet" href="./index.css">
-<body></body>
-<script type="module">
-    const BODY = document.querySelector("body");const APP_NAME = document.title;
-    const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
-    const APP_LOGO = "./logo.png";const MODE = sessionStorage.getItem("MODE") || "LIGHT";
-    document.documentElement.dataset.mode = MODE;localStorage.setItem("PROJECT",document.querySelector("title").textContent);
-    BODY.innerHTML = `
-        <div class="splash">
-            <div class="ambient"></div>
-            <main class="content">
-                <div class="logo-container">
-                    <div class="logo-ring"></div>
-                    <div class="logo">
-                        <img src="${APP_LOGO}" alt="App Logo">
-                    </div>
-                </div>
-                <h1 class="app-name"></h1>
-                <p class="tagline"></p>
-                <div class="loading">
-                    <div class="progress">
-                        <span></span>
-                    </div>
-                    <p class="loading-text">INITIALIZING</p>
-                </div>
-            </main>
-            <footer class="footer">
-                <p class="loading-text">ELITE ROBUST ONTOLOGY</p>
-            </footer>
-        </div>
-    `;
-    document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
-    import("./index.js");
+
+<body>
+
+<nav>
+ <a href="#" class="logo">ERO<span>.</span> FRAMEWORK</a>
+
+ <div class="navlinks" id="navlinks">
+  <a href="#features">Features</a>
+  <a href="#about">Architecture</a>
+  <a href="#examples">Code</a>
+  <a href="#start">Get Started</a>
+  <a href="https://github.com/eliterobustontology" class="navbtn">GitHub ↗</a>
+ </div>
+
+ <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="tag">ENGINEERED BY ELITE ROBUST ONTOLOGY</div>
+
+  <h1>
+   Build Beyond<br>
+   <span class="gradient">Limitations.</span>
+  </h1>
+
+  <p>
+   ERO Framework is a development foundation designed to
+   simplify application engineering, connect environments
+   and build powerful digital experiences.
+  </p>
+
+  <div class="actions">
+   <a href="#start" class="btn primary">Explore Framework →</a>
+   <a href="#examples" class="btn secondary">View Examples</a>
+  </div>
+
+  <div class="terminal">
+   <div class="terminal-head">
+    <span class="dots"><i></i><i></i><i></i></span>
+    ERO / application.js
+   </div>
+   <pre><span class="purple">import</span> { CONNECTOR, ROUTE }
+<span class="purple">from</span> <span class="green">'./ero-framework.js'</span>;
+
+<span class="blue">const</span> APP = {
+  name: <span class="green">'My Application'</span>,
+  environment: <span class="green">'WEB'</span>
+};
+
+CONNECTOR(APP);
+ROUTE(<span class="green">'HomePage'</span>);
+
+<span class="blue">console</span>.log(<span class="green">'Powered by ERO.'</span>);</pre>
+  </div>
+ </div>
+</header>
+
+<section id="features">
+ <div class="container">
+  <div class="section-head">
+   <small>Capabilities</small>
+   <h2>Everything Starts With a Foundation</h2>
+   <p>Tools and architectural concepts designed to make application development more organized and adaptable.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card">
+    <div class="icon">⚡</div>
+    <h3>Lightweight Architecture</h3>
+    <p>Build efficient applications with a development foundation focused on simplicity and performance.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🔗</div>
+    <h3>Environment Connectivity</h3>
+    <p>Organize application behavior across supported environments using a consistent connection layer.</p>
+   </div>
+   <div class="card">
+    <div class="icon">📦</div>
+    <h3>Reusable Components</h3>
+    <p>Structure reusable functions and shared resources for more maintainable projects.</p>
+   </div>
+   <div class="card">
+    <div class="icon">☁️</div>
+    <h3>Cloud Native Direction</h3>
+    <p>Designed to complement cloud services, APIs and connected application infrastructure.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🧭</div>
+    <h3>Application Routing</h3>
+    <p>Organize navigation and application transitions through a structured routing approach.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🛠️</div>
+    <h3>Developer Control</h3>
+    <p>Keep control over your project structure, functionality and implementation decisions.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about">
+  <div>
+   <small style="color:var(--cyan);letter-spacing:2px">OUR APPROACH</small>
+   <h2>One Foundation.<br><span class="gradient">Multiple Possibilities.</span></h2>
+   <p>
+    The ERO Framework represents our approach to building
+    software through reusable architecture, modular development
+    and connected technologies.
+   </p>
+   <p>
+    Developed under Elite Robust Ontology, it is intended to
+    support a growing ecosystem of applications and digital products.
+   </p>
+   <p><span class="check">✓</span> Modular development philosophy</p>
+   <p><span class="check">✓</span> Environment-aware architecture</p>
+   <p><span class="check">✓</span> Reusable development resources</p>
+   <p><span class="check">✓</span> Integration with external services</p>
+  </div>
+
+  <div class="about-panel">
+   <h3>Framework Architecture</h3>
+   <div class="stack-item"><span>01</span> Application Layer</div>
+   <div class="stack-item"><span>02</span> Environment Layer</div>
+   <div class="stack-item"><span>03</span> Connection Layer</div>
+   <div class="stack-item"><span>04</span> Shared Functions & Resources</div>
+   <div class="stack-item"><span>05</span> Cloud Services & APIs</div>
+  </div>
+ </div>
+</section>
+
+<section class="code-section" id="examples">
+ <div class="container code-layout">
+  <div>
+   <small style="color:var(--cyan)">DEVELOPER EXPERIENCE</small>
+   <h2>Simple Code.<br><span class="gradient">Powerful Ideas.</span></h2>
+   <p>
+    Build your application around reusable functionality.
+    Keep your code organized and create a foundation that
+    can grow alongside your software.
+   </p>
+   <br>
+   <a href="https://github.com/eliterobustontology" class="btn secondary">Explore on GitHub ↗</a>
+  </div>
+
+  <div class="codebox">
+   <header>JavaScript / Example</header>
+   <pre><span class="purple">const</span> ENV =
+ localStorage.getItem(<span class="green">'ENV'</span>);
+
+<span class="purple">if</span> (ENV === <span class="green">'WEB'</span>) {
+  import(<span class="green">'./WebConnection.js'</span>);
+} <span class="purple">else</span> {
+  import(<span class="green">'./MobileConnection.js'</span>);
+}
+
+<span class="blue">console</span>.log(
+  <span class="green">'ERO Environment Ready'</span>
+);</pre>
+  </div>
+ </div>
+</section>
+
+<section id="start">
+ <div class="container">
+  <div class="section-head">
+   <small>Getting Started</small>
+   <h2>Start Building With ERO</h2>
+   <p>A simple starting direction for developers exploring the framework.</p>
+  </div>
+
+  <div class="steps">
+   <div class="step">
+    <div class="number">01</div>
+    <h3>Explore</h3>
+    <p>Understand the framework architecture, its modules and the supported development environments.</p>
+   </div>
+   <div class="step">
+    <div class="number">02</div>
+    <h3>Integrate</h3>
+    <p>Connect the framework resources to your project and configure your application environment.</p>
+   </div>
+   <div class="step">
+    <div class="number">03</div>
+    <h3>Build</h3>
+    <p>Develop your application using reusable functions and your preferred technologies.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <small style="color:var(--cyan);letter-spacing:2px">THE FUTURE IS BUILT</small>
+   <h2>Build Something <span class="gradient">Extraordinary.</span></h2>
+   <p>Discover the technology and ideas behind the ERO Framework.</p>
+   <div class="actions">
+    <a href="https://github.com/eliterobustontology" class="btn primary">Visit GitHub →</a>
+    <a href="https://eliterobustontology.github.io/" class="btn secondary">About ERO</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container footer-inner">
+  <div>
+   <strong style="color:white">ERO FRAMEWORK</strong><br>
+   Engineering the Future, One Solution at a Time.
+  </div>
+  <div>
+   Developed by <a href="https://eliterobustontology.github.io/">
+   Elite Robust Ontology</a><br>
+   © <span id="year"></span> All Rights Reserved.
+  </div>
+ </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navlinks").classList.remove("open");
+ });
+});
 </script>
+
+</body>
 </html>
